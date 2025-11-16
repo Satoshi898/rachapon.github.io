@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ร้านขายปลาสวยงาม & กุ้งแคระ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f5; color: #222; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    header .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    header nav a {
+      margin-left: 15px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    header nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .hero {
+      min-height: 75vh;
+      padding: 40px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #cde8ff, #f5f5f5);
+    }
+    .hero-inner {
+      max-width: 600px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0ea5e9;
+      color: #fff;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #0ea5e9;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid #0ea5e9;
+      background: #fff;
+      color: #0ea5e9;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .section-subtitle {
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 25px;
+      opacity: 0.8;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .category-tabs button {
+      border-radius: 999px;
+      border: 1px solid #ccc;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      background: #fff;
+      cursor: pointer;
+    }
+    .category-tabs button.active {
+      border-color: #0ea5e9;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background: #e0f2fe;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #0369a1;
+    }
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .product-desc {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .product-price {
+      font-weight: 700;
+      color: #16a34a;
+    }
+    .product-stock {
+      opacity: 0.7;
+    }
+    .product-card button {
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 8px;
+      font-size: 0.85rem;
+      background: #22c55e;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+      font-size: 0.9rem;
+    }
+    .service-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .service-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+      font-size: 0.85rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+      font-size: 0.9rem;
+    }
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .contact-box {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 22px;
+      padding: 20px 18px;
+      font-size: 0.9rem;
+    }
+    .contact-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .contact-row {
+      margin-bottom: 6px;
+    }
+    .contact-label {
+      opacity: 0.7;
+      font-size: 0.8rem;
+    }
+    .contact-value {
+      font-weight: 600;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .contact-actions a {
+      flex: 1 1 140px;
+      text-align: center;
+      padding: 9px;
+      border-radius: 999px;
+      border: 1px solid #22c55e;
+      font-size: 0.85rem;
+    }
+    .contact-actions a.primary {
+      background: #22c55e;
+      color: #022c22;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    @media (min-width: 768px) {
+      .hero { text-align: left; }
+      .hero-inner { text-align: left; }
+      .hero-buttons { justify-content: flex-start; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ร้านขายปลาสวยงาม & กุ้งแคระ</div>
+  <nav>
+    <a href="#products">สินค้า</a>
+    <a href="#services">บริการ</a>
+    <a href="#info">การจัดส่ง</a>
+    <a href="#contact">ติดต่อ</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge">ฟาร์มปลา & กุ้งแคระ จากโคราช</div>
+    <h1>ปลาสวยงาม กุ้งแคระ ไม้น้ำ<br>ส่งตรงจากฟาร์มถึงตู้คุณ</h1>
+    <p>
+      จำหน่ายปลาสวยงาม กุ้งแคระ และไม้น้ำคัดเกรด
+      เน้นแข็งแรง เลี้ยงง่าย เหมาะทั้งมือใหม่และมืออาชีพ
+      มีบริการจัดตู้ไม้น้ำและรับเพาะสั่งจำนวนมาก
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        ดูสินค้าทั้งหมด
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        สอบถาม/สั่งซื้อทางไลน์
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <h2 class="section-title">สินค้าแนะนำ</h2>
+  <p class="section-subtitle">ปลาสวยงาม · กุ้งแคระ · ไม้น้ำ · มอสสำหรับกุ้ง</p>
+
+  <div class="category-tabs">
+    <button class="active" data-category="all" onclick="filterProducts('all', this)">ทั้งหมด</button>
+    <button data-category="fish" onclick="filterProducts('fish', this)">ปลาสวยงาม</button>
+    <button data-category="shrimp" onclick="filterProducts('shrimp', this)">กุ้งแคระ</button>
+    <button data-category="plant" onclick="filterProducts('plant', this)">ไม้น้ำ / มอส</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <!-- ปรับแก้สินค้าตามจริงได้เลย -->
+    <div class="product-card" data-category="shrimp">
+      <div class="product-image">รูปกุ้งแคระไฟเรด</div>
+      <div class="product-name">กุ้งแคระ ไฟเรด</div>
+      <div class="product-desc">เลี้ยงง่าย สีแดงสด เหมาะกับตู้ไม้น้ำขนาดเล็ก</div>
+      <div class="product-meta">
+        <span class="product-price">10 ตัว / 150 ฿</span>
+        <span class="product-stock">พร้อมส่ง</span>
+      </div>
+      <button onclick="orderViaLine('กุ้งแคระ ไฟเรด 10 ตัว')">สั่งซื้อทางไลน์</button>
+    </div>
+
+    <div class="product-card" data-category="fish">
+      <div class="product-image">รูปปลาสวยงาม</div>
+      <div class="product-name">ปลาคาร์ดินัลเตตร้า</div>
+      <div class="product-desc">ปลาฝูงสีสวย เหมาะกับตู้ไม้น้ำ</div>
+      <div class="product-meta">
+        <span class="product-price">ตัวละ 25 ฿</span>
+        <span class="product-stock">มีของ</span>
+      </div>
+      <button onclick="orderViaLine('ปลาคาร์ดินัลเตตร้า')">สั่งซื้อทางไลน์</button>
+    </div>
+
+    <div class="product-card" data-category="plant">
+      <div class="product-image">รูปไม้น้ำ</div>
+      <div class="product-name">มอสสไปกี้ (ถาด)</div>
+      <div class="product-desc">เหมาะปูพื้น/ผูกไม้ กุ้งแคระชอบมาก</div>
+      <div class="product-meta">
+        <span class="product-price">ถาดละ 80 ฿</span>
+        <span class="product-stock">ฟาร์มเพาะเอง</span>
+      </div>
+      <button onclick="orderViaLine('มอสสไปกี้ 1 ถาด')">สั่งซื้อทางไลน์</button>
+    </div>
+
+    <div class="product-card" data-category="plant">
+      <div class="product-image">รูปไม้น้ำ</div>
+      <div class="product-name">อนูเบียสแคระ ติดหิน</div>
+      <div class="product-desc">ไม้น้ำเลี้ยงง่าย ไม่ต้อง CO2</div>
+      <div class="product-meta">
+        <span class="product-price">กระถางละ 90 ฿</span>
+        <span class="product-stock">จำกัด</span>
+      </div>
+      <button onclick="orderViaLine('อนูเบียสแคระ 1 กระถาง')">สั่งซื้อทางไลน์</button>
+    </div>
+
+    <div class="product-card" data-category="shrimp">
+      <div class="product-image">รูปกุ้ง</div>
+      <div class="product-name">กุ้งแคระ ซูชิเรด</div>
+      <div class="product-desc">ลายชัด เกรดดี ใช้เพาะสายต่อได้</div>
+      <div class="product-meta">
+        <span class="product-price">คู่ละ 180 ฿</span>
+        <span class="product-stock">เพาะในฟาร์ม</span>
+      </div>
+      <button onclick="orderViaLine('กุ้งซูชิเรด 1 คู่')">สั่งซื้อทางไลน์</button>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">บริการของเรา</h2>
+  <p class="section-subtitle">ครบจบเรื่องตู้ปลา & ตู้กุ้งแคระ</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-title">จัดตู้ไม้น้ำครบเซ็ต</div>
+      <p>บริการจัดตู้ไม้น้ำทั้งเซ็ต เลือกธีมได้ เหมาะสำหรับร้านกาแฟ บ้าน หรือออฟฟิศ</p>
+      <ul>
+        <li>ออกแบบเลย์เอาท์</li>
+        <li>จัดหาตู้ อุปกรณ์ ไม้น้ำ และปลา</li>
+        <li>มีแพ็กเกจดูแลรายเดือน</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-title">ฟาร์มกุ้งแคระเพาะขาย</div>
+      <p>รับเพาะกุ้งแคระตามออเดอร์ จำนวนมากเพื่อไปเปิดร้าน/ขายต่อ</p>
+      <ul>
+        <li>สายพันธุ์ยอดนิยม</li>
+        <li>ให้คำแนะนำระบบเลี้ยง</li>
+        <li>รับประกันตายระหว่างขนส่งตามเงื่อนไข</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-title">ให้คำปรึกษาตู้ปัญหา</div>
+      <p>ตู้ปลาน้ำเขียว กุ้งตายบ่อย ปลาป่วย ปรึกษาเราได้</p>
+      <ul>
+        <li>เช็กสภาพน้ำ แนะนำการแก้ไข</li>
+        <li>จัดตู้ใหม่ ย้ายระบบ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <h2 class="section-title">การจัดส่ง & วิธีสั่งซื้อ</h2>
+  <p class="section-subtitle">ดูแลปลา/กุ้งทุกตัวให้ถึงมือลูกค้าอย่างปลอดภัย</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>ช่องทางจัดส่ง</h3>
+      <p>• ส่งด่วนในโคราช: นัดรับ / แมสส่งในเมือง</p>
+      <p>• ส่งต่างจังหวัด: ขนส่งเอกชน/แฟลช/เคอรี่ (ตามตกลง)</p>
+      <p>• แพ็กถุงออกซิเจน + โฟมกันกระแทก</p>
+    </div>
+    <div class="info-card">
+      <h3>เงื่อนไขรับประกัน</h3>
+      <p>• ถ่ายวิดีโอแกะกล่องต่อเนื่องทันทีที่ได้รับ</p>
+      <p>• หากตายเกิน X% คืนเงิน/ส่งตัวใหม่ให้ตามเงื่อนไขร้าน</p>
+      <p>• ปรับน้ำตามที่แนะนำก่อนปล่อยลงตู้จริง</p>
+    </div>
+    <div class="info-card">
+      <h3>วิธีสั่งซื้อ</h3>
+      <p>1) แคปหน้าจอสินค้าที่ต้องการ</p>
+      <p>2) ส่งมาที่ไลน์ร้าน</p>
+      <p>3) แจ้งจังหวัด/อำเภอ เพื่อคำนวณค่าส่ง</p>
+      <p>4) โอนเงิน/เก็บปลายทาง (ถ้ามีบริการ)</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">ติดต่อร้าน</h2>
+  <p class="section-subtitle">มีอะไรสงสัย ทักมาคุยกันก่อนได้เลย</p>
+
+  <div class="contact-box">
+    <h3>ร้านขายปลาสวยงาม & กุ้งแคระ</h3>
+    <div class="contact-row">
+      <div class="contact-label">ไลน์</div>
+      <div class="contact-value">@yourlineid</div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-label">โทร</div>
+      <div class="contact-value">08x-xxx-xxxx</div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-label">ที่ตั้ง</div>
+      <div class="contact-value">โคราช (นัดรับได้ในตัวเมือง)</div>
+    </div>
+
+    <div class="contact-actions">
+      <a class="primary" id="lineLink" href="https://line.me/R/ti/p/@yourlineid" target="_blank">
+        ทักไลน์สั่งซื้อ
+      </a>
+      <a href="tel:08x-xxx-xxxx">โทรสอบถาม</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> ร้านขายปลาสวยงาม & กุ้งแคระ — ทำเว็บโดยเจ้าของฟาร์มเอง
+</footer>
+
+<script>
+  // ปีอัตโนมัติ
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ฟังก์ชันกรองสินค้า
+  function filterProducts(category, btn) {
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach(card => {
+      const cat = card.getAttribute('data-category');
+      if (category === 'all' || cat === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    const buttons = document.querySelectorAll('.category-tabs button');
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ฟังก์ชันสั่งซื้อผ่านไลน์
+  function orderViaLine(productName) {
+    const lineId = '@yourlineid'; // แก้เป็นไลน์ไอดีจริง
+    const text = encodeURIComponent('สนใจสั่งซื้อ: ' + productName);
+    window.open('https://line.me/R/ti/p/' + lineId + '?text=' + text, '_blank');
+  }
+</script>
+
+</body>
+</html>
